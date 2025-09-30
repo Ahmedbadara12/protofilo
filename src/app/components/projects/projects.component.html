@@ -1,37 +1,41 @@
-<div class="py-8">
-  <h2 class="text-2xl font-bold mb-8">Projects</h2>
-  <div class="flex flex-col gap-8">
-    <!-- HR ERP System -->
-    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transition-transform transform hover:-translate-y-1 hover:shadow-2xl border border-gray-100 dark:border-gray-700">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h3 class="text-xl font-semibold mb-2">HR ERP System</h3>
-          <p class="text-gray-600 dark:text-gray-300 mb-2">A modular Angular 17 ERP platform for Finance, HR, and Logistics. Features dynamic dashboards, state management, and shared UI libraries.</p>
-          <div class="flex flex-wrap gap-2 mb-2">
-            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-medium">Angular 17</span>
-            <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium">PrimeNG</span>
-            <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-sm font-medium">NgRx</span>
-            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-sm font-medium">RESTful API</span>
-          </div>
-        </div>
-        <a href="https://hr-erp-sytem.vercel.app/" target="_blank" rel="noopener" class="px-6 py-2 rounded bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow">Live Demo</a>
+﻿<section class="projects">
+  <header class="projects__intro">
+    <span class="projects__label">Selected Work</span>
+    <h2 class="projects__headline">Angular products engineered for clarity, speed, and delight.</h2>
+    <p class="projects__description">
+      Each build balances narrative storytelling with rigorous technical foundations-design tokens, state orchestration, accessibility audits, and motion choreography planned from the start.
+    </p>
+  </header>
+  <div class="projects__grid">
+    <article
+      *ngFor="let project of projects; let index = index"
+      class="project-card"
+      appReveal="fade-up"
+      [revealDelay]="index * 120"
+    >
+      <div class="project-card__header">
+        <span class="project-card__status">{{ project.status }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
       </div>
-    </div>
-    <!-- FreshCart E-commerce -->
-    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transition-transform transform hover:-translate-y-1 hover:shadow-2xl border border-gray-100 dark:border-gray-700">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h3 class="text-xl font-semibold mb-2">FreshCart E-commerce</h3>
-          <p class="text-gray-600 dark:text-gray-300 mb-2">A mobile-friendly, performance-optimized e-commerce platform with Stripe integration and modern UI/UX.</p>
-          <div class="flex flex-wrap gap-2 mb-2">
-            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-medium">Angular 17</span>
-            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-sm font-medium">Stripe</span>
-            <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium">Performance</span>
-            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-sm font-medium">UI/UX</span>
-          </div>
-        </div>
-        <a href="https://e-commerceahmedbadr.netlify.app/login" target="_blank" rel="noopener" class="px-6 py-2 rounded bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow">Live Demo</a>
+      <div class="project-card__highlight">
+        {{ project.highlight }}
       </div>
-    </div>
+      <ul class="project-card__stack" aria-label="Tech stack">
+        <li *ngFor="let tech of project.stack">{{ tech }}</li>
+      </ul>
+      <div class="project-card__links">
+        <a
+          *ngFor="let link of project.links"
+          [href]="link.href"
+          class="project-card__link"
+          [attr.target]="link.external ? '_blank' : null"
+          [attr.rel]="link.external ? 'noopener' : null"
+        >
+          {{ link.label }}
+          <span aria-hidden="true">-></span>
+        </a>
+      </div>
+    </article>
   </div>
-</div>
+</section>

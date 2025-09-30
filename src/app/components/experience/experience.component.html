@@ -1,13 +1,33 @@
-<div class="py-8">
-  <h2 class="text-2xl font-bold mb-4">Experience</h2>
-  <div class="mb-4">
-    <h3 class="text-lg font-semibold">Smartly.Techs — Frontend Developer</h3>
-    <p class="text-sm text-gray-500 dark:text-gray-400">Cairo, Egypt | Sept 2024 – Present</p>
-    <ul class="list-disc ml-6 mt-2 text-gray-700 dark:text-gray-200">
-      <li>Developed and enhanced “Eldar News” and “Admin News” platforms using Angular 17.</li>
-      <li>Built reusable components using PrimeNG and Angular Material.</li>
-      <li>Integrated RESTful APIs and improved performance with RxJS and lazy loading.</li>
-      <li>Created responsive layouts and optimized images for mobile and desktop.</li>
-    </ul>
+﻿<section class="experience">
+  <header class="experience__intro">
+    <span class="experience__label">Experience</span>
+    <h2 class="experience__headline">Collaborations that shaped my craft.</h2>
+    <p class="experience__description">
+      I thrive in multidisciplinary teams where strategy, design, and engineering work in lockstep. These chapters made me a better partner and product thinker.
+    </p>
+  </header>
+  <div class="experience__timeline" role="list">
+    <article
+      *ngFor="let experience of experiences; let index = index"
+      class="experience__item"
+      role="listitem"
+      appReveal
+      [revealDelay]="index * 140"
+    >
+      <div class="experience__badge" [class.experience__badge--current]="experience.current">
+        <div>
+          <h3>{{ experience.role }}</h3>
+          <p>{{ experience.company }}</p>
+        </div>
+        <span class="experience__period">{{ experience.period }}</span>
+      </div>
+      <p class="experience__location">{{ experience.location }}</p>
+      <ul class="experience__achievements">
+        <li *ngFor="let achievement of experience.achievements">{{ achievement }}</li>
+      </ul>
+      <div class="experience__tools" aria-label="Tooling">
+        <span *ngFor="let tool of experience.tools">{{ tool }}</span>
+      </div>
+    </article>
   </div>
-</div>
+</section>

@@ -1,17 +1,167 @@
-@use "@angular/material" as mat;
+﻿@use "@angular/material" as mat;
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import "aos/dist/aos.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #eef2ff;
+  --surface: rgba(255, 255, 255, 0.82);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent: #14b8a6;
+  --accent-soft: rgba(20, 184, 166, 0.08);
+  --divider: rgba(148, 163, 184, 0.28);
+}
+
+.dark {
+  --bg-primary: #060b17;
+  --bg-secondary: #0b1324;
+  --surface: rgba(11, 19, 36, 0.65);
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #5eead4;
+  --accent-soft: rgba(94, 234, 212, 0.12);
+  --divider: rgba(148, 163, 184, 0.18);
+}
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg-primary);
 }
 
 body {
-  @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 font-sans;
-  font-family: "Inter", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-family: 'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
   font-size: 18px;
   min-height: 100vh;
   margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+body.is-dark {
+  background: radial-gradient(circle at 20% -20%, rgba(94, 234, 212, 0.1), transparent 60%), var(--bg-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.text-text-muted {
+  color: var(--text-muted) !important;
+}
+
+.bg-surface {
+  background-color: var(--surface) !important;
+}
+
+.border-divider {
+  border-color: var(--divider) !important;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 500;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: linear-gradient(120deg, rgba(94, 234, 212, 0.85), rgba(56, 189, 248, 0.85));
+  color: #04121d;
+  box-shadow: 0 20px 35px -25px rgba(94, 234, 212, 0.85);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 45px -30px rgba(94, 234, 212, 0.9);
+}
+
+.btn--ghost {
+  border-color: rgba(148, 163, 184, 0.35);
+  color: var(--text-primary);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  border-color: rgba(94, 234, 212, 0.5);
+  color: var(--accent);
+}
+
+.btn--inline {
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  color: var(--accent);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+}
+
+.btn--inline:hover,
+.btn--inline:focus-visible {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(94, 234, 212, 0.08);
+}
+
+.pill {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  background: rgba(94, 234, 212, 0.08);
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.will-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.will-reveal.reveal-fade-right {
+  transform: translateX(-24px);
+}
+
+.will-reveal.reveal-fade-left {
+  transform: translateX(24px);
+}
+
+.will-reveal.reveal-scale-up {
+  transform: scale(0.95);
+}
+
+.will-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .will-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

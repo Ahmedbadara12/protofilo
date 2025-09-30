@@ -1,14 +1,45 @@
-<div class="flex flex-col items-center gap-4 py-12">
-  <img src="https://ui-avatars.com/api/?name=Ahmed+Badr&background=0D8ABC&color=fff&size=128" alt="Ahmed Badr avatar" class="w-32 h-32 rounded-full shadow-lg border-4 border-white dark:border-gray-800" />
-  <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Ahmed Badr <span class="text-3xl">👋</span></h1>
-  <p class="text-xl md:text-2xl font-semibold text-gray-700 dark:text-gray-300">Front-End Angular Developer</p>
-  <p class="text-lg text-gray-500 dark:text-gray-400 text-center max-w-xl">I build modern, scalable web apps with Angular, TypeScript, and a passion for clean UI/UX. Let’s create something amazing together!</p>
-  <div class="flex gap-4 mt-4">
-    <a href="https://www.linkedin.com/in/ahmed-badr-914587319/" target="_blank" rel="noopener" aria-label="LinkedIn" class="p-2 rounded-full bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors">
-      <svg class="w-7 h-7 text-blue-700 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
-    </a>
-    <a href="mailto:ahmed.badr.mostafaa@gmail.com?subject=Contact%20from%20Portfolio&body=Hi%20Ahmed%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you." aria-label="Email" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-      <svg class="w-7 h-7 text-gray-700 dark:text-gray-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M22 6 12 13 2 6"/></svg>
+﻿<section class="hero" [@heroIntro]>
+  <div class="hero__grid">
+    <div class="hero__primary">
+      <p class="hero__eyebrow hero-line">Ahmed Badr - Frontend Engineer</p>
+      <h1 class="hero__headline hero-line">
+        I design and build expressive Angular experiences that feel effortless, polished, and alive.
+      </h1>
+      <p class="hero__copy hero-line">
+        With a product mindset and a love for motion, I help teams turn complex ideas into immersive web products.
+        My work blends systems thinking with tactile micro-interactions so every flow feels intuitive.
+      </p>
+      <div class="hero__ctas hero-line">
+        <a href="#projects" class="btn btn--primary">View Work</a>
+        <a href="#contact" class="btn btn--ghost">Start a Project</a>
+      </div>
+      <div class="hero__meta hero-line" aria-label="Focus areas">
+        <span *ngFor="let pillar of focusPillars" class="pill">{{ pillar }}</span>
+      </div>
+    </div>
+    <div class="hero__secondary" aria-label="Current highlights">
+      <article *ngFor="let card of highlightCards" class="hero-card">
+        <header class="hero-card__header">
+          <span class="hero-card__meta">{{ card.meta }}</span>
+          <h2 class="hero-card__title">{{ card.title }}</h2>
+          <p class="hero-card__subtitle">{{ card.subtitle }}</p>
+        </header>
+        <p class="hero-card__description">{{ card.description }}</p>
+        <ul class="hero-card__tags">
+          <li *ngFor="let tag of card.tags" class="hero-card__tag">{{ tag }}</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <div class="hero__availability hero-card" aria-live="polite">
+    <div>
+      <span class="hero-card__meta">Availability</span>
+      <h2 class="hero-card__title">{{ availability.status }}</h2>
+      <p class="hero-card__description">{{ availability.note }}</p>
+    </div>
+    <a href="mailto:ahmed.badr.mostafaa@gmail.com" class="btn btn--inline" aria-label="Email Ahmed">
+      Email me
+      <span aria-hidden="true">-></span>
     </a>
   </div>
-</div>
+</section>

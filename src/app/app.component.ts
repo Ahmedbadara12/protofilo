@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, HostListener } from '@angular/core';
+﻿import { Component, HostListener, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
@@ -7,7 +7,12 @@ import { SkillsComponent } from './components/skills/skills.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
-import AOS from 'aos';
+import { RevealDirective } from './directives/reveal.directive';
+
+interface Section {
+  id: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-root',
@@ -20,60 +25,71 @@ import AOS from 'aos';
     SkillsComponent,
     ExperienceComponent,
     ProjectsComponent,
-    ContactComponent
+    ContactComponent,
+    RevealDirective
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent implements AfterViewInit {
-  title = 'protofilo';
-  isDarkMode = false;
-  currentSection = 'about';
+export class AppComponent implements OnInit {
+  readonly sections: Section[] = [
+    { id: 'home', label: 'Home' },
+    { id: 'story', label: 'Story' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
+  isDarkMode = true;
+  currentSection = this.sections[0].id;
   currentYear = new Date().getFullYear();
   navOpen = false;
 
-  ngOnInit() {
-    AOS.init({
-      duration: 700,
-      once: true,
-      easing: 'ease-out-cubic',
-    });
+  ngOnInit(): void {
+    this.initializeTheme();
   }
 
-  ngAfterViewInit() {
-    AOS.refresh();
+  private initializeTheme(): void {
+    const storedPreference = window.localStorage.getItem('preferred-theme');
+    if (storedPreference) {
+      this.isDarkMode = storedPreference === 'dark';
+    } else {
+      this.isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    document.documentElement.classList.toggle('dark', this.isDarkMode);
+    document.body.classList.toggle('is-dark', this.isDarkMode);
   }
 
   @HostListener('window:scroll', [])
-  onWindowScroll() {
-    const sectionIds = ['about', 'summary', 'skills', 'experience', 'projects', 'contact'];
-    let found = false;
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 120 && rect.bottom > 120) {
-          this.currentSection = id;
-          found = true;
-          break;
-        }
+  onWindowScroll(): void {
+    let detectedSection = this.sections[0].id;
+    for (const section of this.sections) {
+      const el = document.getElementById(section.id);
+      if (!el) {
+        continue;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= 180 && rect.bottom >= 180) {
+        detectedSection = section.id;
+        break;
       }
     }
-    if (!found) {
-      this.currentSection = sectionIds[0];
-    }
+    this.currentSection = detectedSection;
   }
 
-  toggleDarkMode() {
+  toggleDarkMode(): void {
     this.isDarkMode = !this.isDarkMode;
     document.documentElement.classList.toggle('dark', this.isDarkMode);
+    document.body.classList.toggle('is-dark', this.isDarkMode);
+    window.localStorage.setItem('preferred-theme', this.isDarkMode ? 'dark' : 'light');
   }
 
-  toggleNav() {
+  toggleNav(): void {
     this.navOpen = !this.navOpen;
   }
 
-  closeNav() {
+  closeNav(): void {
     this.navOpen = false;
   }
 }

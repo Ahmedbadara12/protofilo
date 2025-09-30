@@ -1,5 +1,27 @@
-<div class="py-8">
-  <p class="text-lg md:text-xl text-gray-700 dark:text-gray-200 leading-relaxed text-center md:text-left">
-    Front-End Angular Developer with over year of experience in Angular 17, TypeScript, and modern JavaScript frameworks. Proficient in building responsive, pixel-perfect web and mobile interfaces for ERP systems and large-scale platforms. Specialized in RESTful API integration, state management (RxJS, NgRx), lazy loading, and performance/image optimization. Built the “FreshCart” e-commerce platform with Stripe integration and enhanced enterprise UI/UX. Skilled in PrimeNG, Angular Material, and UI tools like Figma.
-  </p>
-</div>
+﻿<section class="story">
+  <header class="story__intro">
+    <span class="story__label">Story</span>
+    <h2 class="story__headline">From tinkering with pixels to orchestrating motion-rich products.</h2>
+    <p class="story__description">
+      I care about the invisible details that make interfaces feel as good as they look-composure in component APIs, narratively cohesive layouts, and motion that guides instead of distracts.
+      Every build starts with listening, mapping the story, and shipping in thoughtful slices.
+    </p>
+  </header>
+  <div class="story__body">
+    <div class="story__paragraph" *ngFor="let copy of narrative">
+      <p>{{ copy }}</p>
+    </div>
+    <div class="story__timeline" role="list">
+      <article *ngFor="let milestone of milestones" class="story__item" role="listitem">
+        <div class="story__year">{{ milestone.year }}</div>
+        <div class="story__content">
+          <h3>{{ milestone.title }}</h3>
+          <p>{{ milestone.description }}</p>
+        </div>
+      </article>
+    </div>
+    <div class="story__principles" aria-label="Guiding principles">
+      <span *ngFor="let principle of principles" class="pill">{{ principle }}</span>
+    </div>
+  </div>
+</section>
