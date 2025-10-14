@@ -1,4 +1,4 @@
-﻿.contact {
+.contact {
   display: flex;
   justify-content: center;
 }
@@ -12,23 +12,24 @@
   border: 1px solid rgba(94, 234, 212, 0.35);
   background: linear-gradient(135deg, rgba(94, 234, 212, 0.18), rgba(8, 14, 26, 0.9));
   box-shadow: 0 32px 75px -55px rgba(94, 234, 212, 0.55);
-}
-
-.contact__label {
-  font-size: 0.8rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
   color: var(--bg-primary);
 }
 
+.contact__label {
+  font-size: var(--font-size-fluid-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(94, 234, 212, 0.92);
+}
+
 .contact__headline {
-  font-size: clamp(2.1rem, 4vw, 2.7rem);
+  font-size: var(--font-size-fluid-3xl);
   font-weight: 600;
   color: var(--bg-primary);
 }
 
 .contact__description {
-  color: rgba(15, 35, 30, 0.88);
+  color: rgba(226, 252, 247, 0.82);
   line-height: 1.7;
 }
 
@@ -48,10 +49,10 @@
 
 .contact__meta-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--font-size-fluid-2xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(15, 35, 30, 0.7);
+  color: rgba(226, 252, 247, 0.68);
 }
 
 .contact__meta a {
@@ -60,13 +61,15 @@
   gap: 0.35rem;
   color: var(--bg-primary);
   font-weight: 500;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .contact__meta a:hover,
 .contact__meta a:focus-visible {
   opacity: 0.85;
   transform: translateX(2px);
+  color: rgba(94, 234, 212, 0.92);
 }
 
 .contact__links {
