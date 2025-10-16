@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RevealDirective } from '../../directives/reveal.directive';
 
@@ -17,20 +17,16 @@ interface SkillGroup {
 export class SkillsComponent {
   readonly skillGroups: SkillGroup[] = [
     {
-      title: 'Core Frontend',
-      items: ['Angular 17+', 'TypeScript', 'RxJS', 'NgRx', 'Reactive Forms', 'SSR']
+      title: 'Angular & UI Engineering',
+      items: ['Angular Development (v17+)', 'UI/UX Implementation', 'Cross-Platform Responsiveness']
     },
     {
-      title: 'Design & Experience',
-      items: ['Design systems', 'Design tokens', 'Figma', 'Micro-interactions', 'Accessibility audits']
+      title: 'Performance & Quality',
+      items: ['Performance Optimization', 'Debugging & Testing', 'Version Control & CI/CD']
     },
     {
-      title: 'Architecture & Tooling',
-      items: ['Nx Monorepos', 'REST & GraphQL', 'PrimeNG', 'Angular Material', 'Testing Library']
-    },
-    {
-      title: 'Collaboration',
-      items: ['Product strategy', 'Mentoring', 'Workshops', 'Stakeholder storytelling']
+      title: 'Architecture & Collaboration',
+      items: ['State Management', 'API Integration', 'Collaboration & Agile']
     }
   ];
 }

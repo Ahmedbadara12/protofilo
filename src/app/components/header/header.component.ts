@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { animate, query, stagger, style, transition, trigger } from '@angular/animations';
 
@@ -28,27 +28,27 @@ import { animate, query, stagger, style, transition, trigger } from '@angular/an
   ]
 })
 export class HeaderComponent {
-  readonly focusPillars = ['Craftsmanship', 'Performance', 'Inclusive UX'];
+  readonly focusPillars = ['Angular Development (v17+)', 'Performance Optimization', 'UI/UX Implementation', 'API Integration'];
 
   readonly highlightCards = [
     {
-      title: 'Frontend Engineer',
-      subtitle: 'Smartly.Techs',
-      meta: 'Since Sept 2024',
-      description: 'Shaping design systems and newsroom tooling for fast-moving editorial teams.',
+      title: 'Front-End Developer',
+      subtitle: 'Smartly Techs',
+      meta: 'March 2023 - Present',
+      description: 'Leading a modular Angular 17 ERP platform for Finance, HR, and Logistics teams with PrimeNG, NgRx, and reusable architecture.',
       tags: ['Angular 17', 'PrimeNG', 'NgRx']
     },
     {
-      title: 'Currently Exploring',
-      subtitle: 'Micro-animations & DX',
-      meta: 'Side Projects - 2025',
-      description: 'Building reusable animation primitives and streamlining developer workflows.',
-      tags: ['Motion Choreography', 'Design Tokens']
+      title: 'Impact Highlights',
+      subtitle: 'Process & Quality',
+      meta: '2024',
+      description: 'Cut delivery time by 20%, boosted client satisfaction by 10%, and reduced bugs by 15% with testing, CI/CD, and shared UI libraries.',
+      tags: ['CI/CD', 'Testing', 'Design Systems']
     }
   ];
 
   readonly availability = {
-    status: 'Available for select collaborations Q4 - 2025',
-    note: 'Let\'s partner on ambitious Angular products with expressive interfaces.'
+    status: 'Open for front-end collaborations',
+    note: 'Let\'s build responsive, accessible Angular experiences together.'
   };
 }

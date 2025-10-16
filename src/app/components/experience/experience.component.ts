@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RevealDirective } from '../../directives/reveal.directive';
 
@@ -22,29 +22,31 @@ interface Experience {
 export class ExperienceComponent {
   readonly experiences: Experience[] = [
     {
-      company: 'Smartly.Techs',
-      role: 'Frontend Engineer',
-      period: 'Sept 2024 - Present',
-      location: 'Cairo, Egypt - Hybrid',
+      company: 'Smartly Techs',
+      role: 'Front-End Developer',
+      period: 'March 2023 - Present',
+      location: 'Cairo, Egypt (Hybrid)',
       current: true,
       achievements: [
-        'Led the redesign of newsroom authoring tools, pairing Angular animations with editorial-grade performance budgets.',
-        'Introduced motion and design token libraries that reduced handoff churn by 35%.',
-        'Partnered with backend teams to deliver streaming data views with graceful fallbacks and skeleton states.'
+        'Led development of a modular Angular 17 ERP system (Finance, HR, and Logistics modules) using TypeScript, PrimeNG, and NgRx, achieving a 20% reduction in development time through reusable components and clean architecture.',
+        'Improved UI/UX workflows by collaborating with design teams to implement a shared component library, raising client satisfaction by 10%.',
+        'Integrated RESTful APIs with RxJS interceptors and implemented route guards and lazy loading, improving system reliability and load performance.',
+        'Optimized the codebase through version control best practices (Git/GitHub), linting, and unit testing, enhancing maintainability and reducing bugs by 15%.'
       ],
-      tools: ['Angular 17', 'PrimeNG', 'Nx', 'Storybook']
+      tools: ['Angular 17', 'TypeScript', 'PrimeNG', 'NgRx', 'RxJS']
     },
     {
-      company: 'Freelance / Labs',
-      role: 'Frontend Specialist',
-      period: '2023 - 2024',
-      location: 'Remote',
+      company: 'Thebes Academy',
+      role: 'B.Sc. in Computer Science',
+      period: 'September 2018 - August 2022',
+      location: 'Cairo, Egypt',
       achievements: [
-        'Built FreshCart, a performance-focused commerce experience with Stripe and offline-ready carts.',
-        'Developed reusable UX foundations for ERP dashboards serving finance and logistics teams.',
-        'Mentored junior developers on TypeScript patterns and accessibility-first workflows.'
+        'Specialized in Software Engineering and Web Technologies.',
+        'Completed coursework in Object-Oriented Programming, Data Structures, Algorithms, Database Systems, and Web Development.',
+        'Built multiple academic projects using HTML5, CSS3, JavaScript, and Angular, demonstrating a strong foundation in UI/UX and responsive design.',
+        'Graduated with practical skills in front-end development, RESTful API integration, and client-server architecture.'
       ],
-      tools: ['Angular', 'Tailwind', 'Stripe', 'Lighthouse']
+      tools: ['Angular', 'HTML5/CSS3', 'JavaScript', 'REST APIs']
     }
   ];
 }

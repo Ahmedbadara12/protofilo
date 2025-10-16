@@ -1,15 +1,18 @@
-﻿<a href="#home" class="skip-link">Skip to content</a>
+<a href="#home" class="skip-link">Skip to content</a>
 <div class="layout">
   <aside class="layout__sidebar">
     <div class="sidebar__inner">
       <div class="sidebar__brand">
-        <p class="sidebar__eyebrow">Ahmed Badr</p>
-        <h1 class="sidebar__title">Frontend Engineer</h1>
+        <p class="sidebar__eyebrow">Ahmed Badr Mostafa</p>
+        <h1 class="sidebar__title">Front-End Angular Developer</h1>
         <p class="sidebar__summary">
-          Crafting expressive Angular experiences with motion, systems thinking, and an eye for detail.
+          Creative and detail-oriented front-end developer specialized in Angular 17, TypeScript, and modern UI frameworks.
+        </p>
+        <p class="sidebar__summary">
+          Cairo, Egypt — partnering with teams to deliver responsive, accessible, and high-impact user experiences.
         </p>
       </div>
-      
+
       <nav class="sidebar__nav" aria-label="Section tracker">
         <a
           *ngFor="let section of sections"
@@ -23,9 +26,9 @@
         </a>
       </nav>
       <div class="sidebar__footer">
-        
+
         <div class="sidebar__social" aria-label="Social links">
-          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+          <a href="https://github.com/Ahmedbadara12" target="_blank" rel="noopener" aria-label="GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
               <path
                 fill-rule="evenodd"
@@ -38,7 +41,7 @@
               <path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8.5 19h-3v-10h3v10zM7 7.73c-.97 0-1.75-.78-1.75-1.75S6.03 4.23 7 4.23s1.75.78 1.75 1.75S7.97 7.73 7 7.73zM20.5 19h-3v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.97V19h-3v-10h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V19z" />
             </svg>
           </a>
-          <a href="mailto:ahmed.badr.mostafaa@gmail.com" aria-label="Email Ahmed">
+          <a href="mailto:ahmed.badr.mostafaa&#64;gmail.com" aria-label="Email Ahmed">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4">
               <rect width="20" height="16" x="2" y="4" rx="2" />
               <path d="M22 6 12 13 2 6" />
@@ -48,7 +51,8 @@
       </div>
     </div>
   </aside>
-  <main class="layout__content">   <div class="layout__glow" aria-hidden="true"></div>
+  <main class="layout__content">
+    <div class="layout__glow" aria-hidden="true"></div>
     <section id="home" class="section">
       <app-header></app-header>
     </section>
@@ -68,7 +72,7 @@
       <app-contact></app-contact>
     </section>
     <footer class="layout__footer">
-      <p>&copy; {{ currentYear }} Ahmed Badr. Crafted with care.</p>
+      <p>&copy; {{ currentYear }} Ahmed Badr Mostafa. Crafted with care.</p>
     </footer>
   </main>
 </div>
@@ -88,3 +92,4 @@
   </div>
   <button class="sidebar-drawer__backdrop" type="button" aria-label="Close navigation" (click)="closeNav()"></button>
 </div>
+

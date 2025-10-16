@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 interface Milestone {
@@ -17,27 +17,38 @@ interface Milestone {
 export class SummaryComponent {
   readonly milestones: Milestone[] = [
     {
-      year: '2025',
-      title: 'Designing joyful Angular experiences',
-      description: 'Leading frontend initiatives that fuse robust architecture with expressive UI for newsroom tools and enterprise dashboards.'
+      year: '2023 - Present',
+      title: 'Front-End Developer | Smartly Techs',
+      description: 'Leading the modular Angular 17 ERP system for Finance, HR, and Logistics modules to keep delivery fast and scalable.'
     },
     {
       year: '2024',
-      title: 'Shipped modular ERP platforms',
-      description: 'Built design systems, shared component libraries, and performance budgets that keep multi-team products fast and cohesive.'
+      title: 'Performance and process improvements',
+      description: 'Achieved measurable gains with reusable component design, client-facing quality improvements, and performance-focused workflows.'
     },
     {
-      year: '2023',
-      title: 'Fell in love with motion and storytelling',
-      description: 'Experimented with micro-interactions, prototyping workflows in Figma, and translating them into accessible Angular animations.'
+      year: '2018 - 2022',
+      title: 'B.Sc. Computer Science | Thebes Academy',
+      description: 'Focused on software engineering, web technologies, and responsive UI projects that cemented front-end foundations.'
     }
   ];
 
-  readonly principles = ['Lead with empathy', 'Render fast', 'Stay curious'];
+  readonly expertise = [
+    'Angular Development (v17+)',
+    'Performance Optimization',
+    'Cross-Platform Responsiveness',
+    'Version Control & CI/CD',
+    'Debugging & Testing',
+    'UI/UX Implementation',
+    'State Management',
+    'Collaboration & Agile',
+    'API Integration'
+  ];
 
   readonly narrative: string[] = [
-    'I am a frontend engineer focused on crafting Angular products that balance speed, clarity, and delight. My work thrives at the intersection of design systems and motion, pairing component rigor with expressive detail.',
-    'Currently at Smartly.Techs I am shaping resilient newsroom tooling, codifying design tokens, and mentoring teams on patterns that keep delivery smooth. I love collaborating with product and editorial partners to translate complex stories into elegant interfaces.',
-    'Away from client work, I explore building reusable animation primitives, refining developer tooling, and sharing what I learn with the community. I am always curious about how thoughtful motion and accessibility can co-exist in production apps.'
+    'Creative and detail-oriented Front-End Developer specialized in Angular 17, TypeScript, and modern UI frameworks.',
+    'Proven record of improving application performance and scalability through clean architecture and reusable component design.',
+    'Strong collaborator partnering with cross-functional teams to deliver responsive, accessible, and high-impact user experiences.'
   ];
 }
+
